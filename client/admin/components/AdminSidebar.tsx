@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { 
   LayoutDashboard, 
   Users, 
@@ -9,6 +9,7 @@ import {
   LogOut 
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { auth } from "../../firebase/firebaseConfig";
 
 const menuItems = [
   { name: "Dashboard", path: "/admin/dashboard", icon: LayoutDashboard },
@@ -20,6 +21,12 @@ const menuItems = [
 
 const AdminSidebar = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await auth.signOut();
+    navigate("/admin/login");
+  };
 
   return (
     <div className="w-64 bg-slate-900 h-screen text-white flex flex-col p-4">
@@ -46,7 +53,10 @@ const AdminSidebar = () => {
         ))}
       </nav>
 
-      <button className="flex items-center gap-3 px-3 py-2 mt-auto text-slate-400 hover:text-white transition-colors">
+      <button
+        onClick={handleLogout}
+        className="flex items-center gap-3 px-3 py-2 mt-auto text-slate-400 hover:text-white transition-colors"
+      >
         <LogOut size={20} />
         <span>Logout</span>
       </button>

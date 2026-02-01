@@ -16,6 +16,8 @@ import AdminLogin from "./admin/pages/AdminLogin";
 import AdminDashboard from "./admin/pages/AdminDashboard";
 import ManageDonors from "./admin/pages/ManageDonors";
 import ManageRequests from "./admin/pages/ManageRequests";
+import ManageUsers from "./admin/pages/ManageUsers";
+import AdminSettings from "./admin/pages/AdminSettings";
 import AdminLayout from "./admin/layout/AdminLayout";
 import ProtectedAdminRoute from "./admin/components/ProtectedAdminRoutes";
 
@@ -48,6 +50,8 @@ export default function App() {
           <Route index element={<AdminDashboard />} />
           <Route path="donors" element={<ManageDonors />} />
           <Route path="requests" element={<ManageRequests />} />
+          <Route path="users" element={<ManageUsers />} />
+          <Route path="settings" element={<AdminSettings />} />
         </Route>
 
         {/* ================= 404 ================= */}
